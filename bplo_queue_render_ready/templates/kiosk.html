@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Kiosk</title>
+<link rel="stylesheet" href="/static/css/style.css"></head><body>
+<div class="box">
+  <h2>Get Queue Ticket</h2>
+  <form action="/get_ticket" method="post">
+    <div class="row">
+      <label>Service Type</label>
+      <input type="text" name="service" value="Business Permit" class="input">
+    </div>
+    <div class="row">
+      <label><input type="checkbox" name="priority"> Priority (Senior/PWD/Pregnant)</label>
+    </div>
+    <button type="submit" class="btn">Get Ticket</button>
+  </form>
+  <p><a href="/">Home</a></p>
+</div>
+</body></html>

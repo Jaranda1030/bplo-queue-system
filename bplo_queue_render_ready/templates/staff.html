@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Staff</title>
+<link rel="stylesheet" href="/static/css/style.css"></head><body>
+  <h2>Staff Dashboard</h2>
+  <p><a href="/display">Public Display</a> | <a href="/">Home</a></p>
+
+  <div class="card">
+    <h3>Now Serving</h3>
+    {% if current %}
+      <ul>
+        {% for c in current %}
+          <li>
+            <strong>{{ c['queue_number'] }}</strong> — {{ c['tracking_number'] }}
+            {% if c['priority']==1 %}<span class="badge">PRIORITY</span>{% endif %}
+            <form style="display:inline" action="/advance_step/{{ c['tracking_number'] }}" method="post">
+              <button class="btn" type="submit">Advance Step</button>
+            </form>
+            <form style="display:inline" action="/hold/{{ c['tracking_number'] }}" method="post">
+              <input type="text" name="reason" placeholder="Hold reason (visible to client)" class="input">
+              <button class="btn" type="submit">Hold</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>— none —</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h3>Waiting</h3>
+    <form action="/call_next" method="post">
+      <button class="btn" type="submit">Call Next</button>
+    </form>
+    {% if waiting %}
+      <ul>
+        {% for w in waiting %}
+          <li>
+            {{ w['queue_number'] }} — {{ w['tracking_number'] }}
+            {% if w['priority']==1 %}<span class="badge">PRIORITY</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No waiting clients.</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h3>On Hold</h3>
+    {% if onhold %}
+      <ul>
+        {% for h in onhold %}
+          <li>
+            {{ h['queue_number'] }} — {{ h['tracking_number'] }}
+            <em>Reason:</em> {{ h['hold_reason'] or '—' }}
+            <form style="display:inline" action="/resume/{{ h['tracking_number'] }}" method="post">
+              <button class="btn" type="submit">Resume</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No on-hold items.</p>
+    {% endif %}
+  </div>
+</body></html>

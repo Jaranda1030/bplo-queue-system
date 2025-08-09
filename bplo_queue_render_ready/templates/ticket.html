@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Ticket</title>
+<link rel="stylesheet" href="/static/css/style.css"></head><body>
+<div class="ticket">
+  <h3>Queue Ticket</h3>
+  <div><strong>{{ ticket['queue_number'] }}</strong> — {{ ticket['service_type'] }}</div>
+  <div>Tracking: <strong>{{ ticket['tracking_number'] }}</strong></div>
+  <div>Status: {{ ticket['status'] }} {% if ticket['priority']==1 %}<span class="badge">PRIORITY</span>{% endif %}</div>
+  <img class="right" src="{{ qr_url }}" alt="QR" width="120">
+  <div style="clear:both"></div>
+  <p class="small">Scan the QR to view your document progress anytime.</p>
+  <p><a href="/kiosk">Back</a></p>
+</div>
+</body></html>

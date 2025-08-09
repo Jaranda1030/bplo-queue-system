@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Track {{ ticket['tracking_number'] }}</title>
+<link rel="stylesheet" href="/static/css/style.css"></head><body>
+  <h2>Tracking: {{ ticket['tracking_number'] }}</h2>
+  <p>Queue Number: <strong>{{ ticket['queue_number'] }}</strong> | Service: {{ ticket['service_type'] }}</p>
+
+  {% if ticket['status']=='on_hold' %}
+    <div class="step hold">
+      <strong>ON HOLD</strong><br>
+      Reason: {{ ticket['hold_reason'] or '—' }}
+    </div>
+  {% endif %}
+
+  {% for s in steps %}
+    <div class="step {% if s['status']=='done' %}done{% elif s['status']=='in_progress' %}inprog{% else %}pending{% endif %}">
+      <strong>{{ s['step_order'] }}. {{ s['step_name'] }}</strong><br>
+      Status: {{ s['status'] }} {% if s['updated_at'] %}<small>({{ s['updated_at'] }})</small>{% endif %}
+    </div>
+  {% endfor %}
+
+  <p><a href="/">Home</a></p>
+</body></html>

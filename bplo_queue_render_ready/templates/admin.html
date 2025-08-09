@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Admin</title>
+<link rel="stylesheet" href="/static/css/style.css"></head><body>
+  <h2>Admin</h2>
+  {% if msg %}<p><strong>{{ msg }}</strong></p>{% endif %}
+  <div class="card">
+    <form method="post">
+      <p>Password: <input type="password" name="password" class="input"></p>
+      <p>
+        <button name="action" value="reset_today" type="submit" class="btn">Reset Today's Tickets</button>
+        <button name="action" value="delete_all" type="submit" class="btn">Delete All</button>
+      </p>
+    </form>
+  </div>
+  <p><a href="/">Home</a></p>
+</body></html>
